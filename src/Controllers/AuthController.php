@@ -17,6 +17,9 @@ use App\Views\View;
 
 final readonly class AuthController
 {
+    /** Roles a public sign-up may receive. Admin is never self-assignable. */
+    private const array SIGNUP_ROLES = ['pending', 'relations', 'teacher', 'direction'];
+
     private const string GENERIC_ERROR = 'Identifiants incorrects.';
 
     public function __construct(
@@ -116,13 +119,16 @@ final readonly class AuthController
         }
 
         $hash = Password::hash($password);
-        $role = Env::get('SIGNUP_ROLE', 'admin') === 'pending' ? 'pending' : 'admin';
+        $role = Env::get('SIGNUP_ROLE', 'relations');
+        if (!in_array($role, self::SIGNUP_ROLES, true)) {
+            $role = 'pending';
+        }
         $id = $this->users->create($values['email'], $values['full_name'], $role, $hash);
         $this->limiter->clear($ip, 'register');
         Auth::login(['id' => $id, 'role' => $role, 'full_name' => $values['full_name']]);
-        flash('success', $role === 'admin'
-            ? 'Compte créé et approuvé : vous êtes administrateur.'
-            : 'Compte créé. Un administrateur doit maintenant vous attribuer un rôle.');
+        flash('success', $role === 'pending'
+            ? 'Compte créé. Un administrateur doit maintenant vous attribuer un rôle.'
+            : 'Compte créé et approuvé.');
         return Response::redirect('/');
     }
 
