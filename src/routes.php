@@ -38,7 +38,7 @@ function register_routes(Router $router, PDO $pdo): void
 
     $authCtrl = new AuthController($usersRepo, $limiter);
     $landingCtrl = new LandingController();
-    $todayCtrl = new TodayController($companiesRepo, $offersRepo, $studentsRepo, $taxesRepo);
+    $todayCtrl = new TodayController($companiesRepo, $offersRepo, $studentsRepo, $taxesRepo, $usersRepo);
     $companyCtrl = new CompanyController($companiesRepo, $contactsRepo, $interactionsRepo, $studentsRepo, $taxesRepo);
     $offerCtrl = new OfferController($offersRepo, $studentsRepo);
     $pubOfferCtrl = new PublicOfferController($offersRepo, $limiter);

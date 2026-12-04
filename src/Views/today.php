@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 /** @var int $daysLeft */
 /** @var int $seekingCount */
+/** @var int $pendingUsers */
+/** @var int $pendingUsers */
 /** @var list<array<string, mixed>> $waitingOffers */
 /** @var list<array<string, mixed>> $silentCompanies */
 /** @var list<array<string, mixed>> $missingTaxes */
@@ -12,6 +14,9 @@ $hasItems = $waitingOffers !== [] || $silentCompanies !== [] || $missingTaxes !=
 ?>
 <h1><?= e(t("Aujourd'hui", 'Today')) ?></h1>
 <p class="lede"><?= e(t('Actions prioritaires pour les relations entreprises.', 'Priority actions for company relations.')) ?></p>
+<?php if ($pendingUsers > 0): ?>
+<p class="band"><?= e(t($pendingUsers . ' compte(s) en attente de rôle.', $pendingUsers . ' account(s) waiting for a role.')) ?> <a href="/settings"><?= e(t('Attribuer un rôle', 'Assign a role')) ?></a></p>
+<?php endif; ?>
 
 <div class="band deadline">
     <span class="big"><?= e($daysLeft) ?></span>

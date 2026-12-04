@@ -11,6 +11,7 @@ use App\Models\CompanyRepository;
 use App\Models\OfferRepository;
 use App\Models\StudentRepository;
 use App\Models\TaxRepository;
+use App\Models\UserRepository;
 
 $pdo = test_pdo();
 reset_test_db();
@@ -19,7 +20,8 @@ $controller = new TodayController(
     new CompanyRepository($pdo),
     new OfferRepository($pdo),
     new StudentRepository($pdo),
-    new TaxRepository($pdo)
+    new TaxRepository($pdo),
+    new UserRepository($pdo)
 );
 
 $_SESSION = [];
