@@ -116,12 +116,8 @@ final readonly class AuthController
         }
 
         $hash = Password::hash($password);
-        if (Env::get('SIGNUP_ROLE', 'pending') === 'admin') {
-            ['id' => $id, 'role' => $role] = $this->users->createFirstAdminOrPending($values['email'], $values['full_name'], $hash);
-        } else {
-            $role = 'pending';
-            $id = $this->users->create($values['email'], $values['full_name'], $role, $hash);
-        }
+        $role = Env::get('SIGNUP_ROLE', 'pending') === 'admin' ? 'admin' : 'pending';
+        $id = $this->users->create($values['email'], $values['full_name'], $role, $hash);
         $this->limiter->clear($ip, 'register');
         Auth::login(['id' => $id, 'role' => $role, 'full_name' => $values['full_name']]);
         flash('success', $role === 'admin'
