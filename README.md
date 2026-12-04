@@ -60,7 +60,7 @@ Suivi des versements par entreprise, campagnes de relance et lettres de remercie
 | `admin` | Administration | Gérer les comptes et promouvoir les nouveaux inscrits |
 | `pending` | Nouvel inscrit | Compte en attente de validation, sans accès aux données |
 
-## ## Accès jury : compte administrateur (démonstration)
+## Accès jury : compte administrateur (démonstration)
 
 Pour découvrir l'ensemble des fonctionnalités, un compte administrateur de démonstration est disponible :
 
