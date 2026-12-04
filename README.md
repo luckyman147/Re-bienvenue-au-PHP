@@ -60,6 +60,15 @@ Suivi des versements par entreprise, campagnes de relance et lettres de remercie
 | `admin` | Administration | Gérer les comptes et promouvoir les nouveaux inscrits |
 | `pending` | Nouvel inscrit | Compte en attente de validation, sans accès aux données |
 
+## Accès jury (démonstration)
+
+Un compte de démonstration est disponible pour l'évaluation :
+
+- **E-mail** : `iyed@gmail.com`
+- **Mot de passe** : `12345678`
+
+Ce compte est temporaire et sera désactivé après la présentation. Ne l'utilisez pas pour des données réelles.
+
 ### Sécurité et confidentialité
 
 - Mots de passe hachés, protection CSRF sur tous les formulaires, limitation des tentatives de connexion, expiration des sessions inactives.
