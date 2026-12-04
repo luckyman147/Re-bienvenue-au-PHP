@@ -10,6 +10,7 @@ $tests = [
     'router.php',
     'csrf.php',
     'i18n.php',
+    'health.php',
     'auth.php',
     'register.php',
     'rbac.php',

@@ -6,6 +6,7 @@ require_once dirname(__DIR__) . '/src/bootstrap.php';
 require_once dirname(__DIR__) . '/src/routes.php';
 
 use App\Database;
+use App\HealthCheck;
 use App\Http\Request;
 use App\Http\Response;
 use App\Http\Router;
@@ -23,6 +24,26 @@ session_set_cookie_params([
     'secure' => $isHttps,
 ]);
 session_start();
+
+$path = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+
+if ($path === '/health') {
+    $isReady = HealthCheck::isReady();
+    if ($isReady) {
+        $_SESSION['_booted'] = true;
+    }
+    (new Response(
+        $isReady ? 200 : 503,
+        json_encode(['status' => $isReady ? 'ok' : 'down'], JSON_THROW_ON_ERROR),
+        ['Content-Type' => 'application/json', 'Cache-Control' => 'no-store']
+    ))->emit();
+    return;
+}
+
+if ($path === '/' && empty($_SESSION['_booted']) && Auth::user() === null) {
+    Response::redirect('/start.html')->emit();
+    return;
+}
 
 try {
     $pdo = Database::connect();
