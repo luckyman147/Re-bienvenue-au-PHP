@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Config;
+use App\Env;
 use App\Http\Request;
 use App\Http\Response;
 use App\Models\UserRepository;
@@ -114,10 +115,18 @@ final readonly class AuthController
             return Response::html(View::render('auth/register', ['errors' => $errors, 'values' => $values], null), 422);
         }
 
-        $id = $this->users->create($values['email'], $values['full_name'], 'pending', Password::hash($password));
+        $hash = Password::hash($password);
+        if (Env::get('SIGNUP_ROLE', 'pending') === 'admin') {
+            ['id' => $id, 'role' => $role] = $this->users->createFirstAdminOrPending($values['email'], $values['full_name'], $hash);
+        } else {
+            $role = 'pending';
+            $id = $this->users->create($values['email'], $values['full_name'], $role, $hash);
+        }
         $this->limiter->clear($ip, 'register');
-        Auth::login(['id' => $id, 'role' => 'pending', 'full_name' => $values['full_name']]);
-        flash('success', "Compte créé. Un administrateur doit maintenant vous attribuer un rôle.");
+        Auth::login(['id' => $id, 'role' => $role, 'full_name' => $values['full_name']]);
+        flash('success', $role === 'admin'
+            ? 'Compte créé et approuvé : vous êtes administrateur.'
+            : 'Compte créé. Un administrateur doit maintenant vous attribuer un rôle.');
         return Response::redirect('/');
     }
 
