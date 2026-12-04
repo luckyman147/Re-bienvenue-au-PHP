@@ -1,0 +1,32 @@
+{
+    email {$ACME_EMAIL}
+    admin off
+}
+
+{$APP_DOMAIN} {
+    root * /srv/public
+    encode zstd gzip
+
+    php_fastcgi app:9000 {
+        root /var/www/html/public
+        env HTTPS on
+    }
+
+    file_server
+
+    @hidden path /.*
+    respond @hidden 404
+
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        Referrer-Policy same-origin
+        X-Frame-Options DENY
+    }
+
+    log {
+        output stdout
+        format console
+    }
+}

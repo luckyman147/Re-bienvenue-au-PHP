@@ -1,0 +1,70 @@
+name: schuman-prod
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Paris
+      POSTGRES_DB: ${DB_NAME:?Set DB_NAME in .env}
+      POSTGRES_USER: ${DB_ADMIN_USER:?Set DB_ADMIN_USER in .env}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASS:?Set DB_ADMIN_PASS in .env}
+      APP_DB_PASSWORD: ${DB_PASS:?Set DB_PASS in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/roles.sql:/docker-entrypoint-initdb.d/02-roles.sql:ro
+      - ./docker/initdb/03-app-password.sh:/docker-entrypoint-initdb.d/03-app-password.sh:ro
+      - ./database/migrations/002-core-additions.sql:/docker-entrypoint-initdb.d/04-core-additions.sql:ro
+      # Fictional demo data. Comment this line out for an empty production database.
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/05-seed.sql:ro
+      - ./database/migrations/003-rbac-roles.sql:/docker-entrypoint-initdb.d/06-rbac-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging: *default-logging
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - sessions:/var/lib/php/sessions
+    logging: *default-logging
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv/public:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *default-logging
+
+volumes:
+  pgdata:
+  sessions:
+  caddy_data:
+  caddy_config:

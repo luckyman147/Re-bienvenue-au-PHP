@@ -1,0 +1,18 @@
+# Docker build context: keep secrets and local-only files out of the image.
+.git
+.env
+.env.*
+!.env.example
+
+tests/
+docs/
+video/
+node_modules/
+*.zip
+
+README.md
+AGENTS.md
+PLAN.md
+CHANGELOG.md
+maquettes.html
+logo-schuman.png

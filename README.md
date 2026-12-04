@@ -124,3 +124,5 @@ php tests/run-all.php
 - `AGENTS.md` : règles de code.
 - `docs/maquettes.html` : maquettes des écrans.
 - `docs/progress.md` : journal d'avancement.
+- `docs/deploy-lightsail.md` : déploiement sur AWS Lightsail (Docker, Caddy, HTTPS).
+- `docs/deploy-lightsail-operations.md` : vérification, sauvegardes et maintenance sur Lightsail.
