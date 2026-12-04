@@ -32,6 +32,20 @@ services:
       retries: 12
     logging: *default-logging
 
+  # One-shot job: creates the admin account from ADMIN_* in .env (idempotent).
+  seed-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: "no"
+    command: ["php", "bin/seed-admin.php"]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+    logging: *default-logging
+
   app:
     build:
       context: .
@@ -40,6 +54,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      seed-admin:
+        condition: service_completed_successfully
     volumes:
       - ./.env:/var/www/html/.env:ro
       - sessions:/var/lib/php/sessions

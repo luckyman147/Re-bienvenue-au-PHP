@@ -1,0 +1,13 @@
+:root { --blue: #0040ff; --wash: #eef1fb; --ink: #10193d; --mute: #5b6488; --line: #c9d0e6; --ok: #17803d; }
+* { box-sizing: border-box; }
+body.start-page { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--wash); color: var(--ink); font: 18px "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+.start-card { text-align: center; padding: 32px 24px; max-width: 420px; }
+.start-logo { height: 56px; margin-bottom: 24px; }
+.spinner { width: 56px; height: 56px; margin: 0 auto 24px; border: 5px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: spin .9s linear infinite; }
+.start-card.is-ready .spinner { border-color: var(--ok); animation: none; }
+h1 { margin: 0 0 8px; font-size: 28px; }
+#start-state { margin: 0 0 24px; color: var(--mute); min-height: 3em; }
+.start-lang button { font: 600 14px inherit; padding: 4px 10px; border: 2px solid var(--blue); background: #fff; color: var(--blue); cursor: pointer; }
+.start-lang button.on { background: var(--blue); color: #fff; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
