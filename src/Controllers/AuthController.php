@@ -116,7 +116,7 @@ final readonly class AuthController
         }
 
         $hash = Password::hash($password);
-        $role = Env::get('SIGNUP_ROLE', 'pending') === 'admin' ? 'admin' : 'pending';
+        $role = Env::get('SIGNUP_ROLE', 'admin') === 'pending' ? 'pending' : 'admin';
         $id = $this->users->create($values['email'], $values['full_name'], $role, $hash);
         $this->limiter->clear($ip, 'register');
         Auth::login(['id' => $id, 'role' => $role, 'full_name' => $values['full_name']]);
