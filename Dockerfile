@@ -1,5 +1,8 @@
 FROM php:8.4-fpm-bookworm
 
+
+FROM php:8.4-fpm-bookworm
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq-dev libonig-dev \
     && docker-php-ext-install -j"$(nproc)" pdo_pgsql mbstring opcache \
@@ -18,4 +21,6 @@ RUN mkdir -p /var/lib/php/sessions \
 
 USER www-data
 
-EXPOSE 9000
+EXPOSE 10000
+
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-10000} -t /var/www/html/public"]
