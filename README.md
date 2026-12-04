@@ -6,6 +6,12 @@ Application web de gestion des relations entreprises pour le Lycée et UFA Rober
 
 ---
 
+## Démo vidéo (60 s)
+
+[▶ Voir la démo de 60 secondes](docs/partenaires-schuman-demo-60s.mp4)
+
+---
+
 ## 1. Le problème
 
 Le lycée vit de ses entreprises partenaires : elles accueillent les stagiaires, signent les contrats d'apprentissage (une semaine au lycée, une semaine en entreprise) et reversent la taxe d'apprentissage. Pourtant, l'historique avec chaque entreprise est éparpillé dans des boîtes mail, des tableurs et la mémoire des personnes.
