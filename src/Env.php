@@ -47,9 +47,19 @@ final class Env
 
     public static function get(string $key, ?string $default = null): string
     {
+        $fromProcess = getenv($key);
+        if ($fromProcess !== false) {
+            return $fromProcess;
+        }
+
+        if (array_key_exists($key, $_ENV) && is_string($_ENV[$key])) {
+            return $_ENV[$key];
+        }
+
         if (array_key_exists($key, self::$values)) {
             return self::$values[$key];
         }
+
         if ($default !== null) {
             return $default;
         }

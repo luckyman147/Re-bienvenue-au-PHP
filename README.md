@@ -126,3 +126,4 @@ php tests/run-all.php
 - `docs/progress.md` : journal d'avancement.
 - `docs/deploy-lightsail.md` : déploiement sur AWS Lightsail (Docker, Caddy, HTTPS).
 - `docs/deploy-lightsail-operations.md` : vérification, sauvegardes et maintenance sur Lightsail.
+- `docs/deploy-render-supabase.md` : déploiement sur Render avec une base Supabase.

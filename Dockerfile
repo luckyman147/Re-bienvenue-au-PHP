@@ -1,8 +1,5 @@
 FROM php:8.4-fpm-bookworm
 
-
-FROM php:8.4-fpm-bookworm
-
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq-dev libonig-dev \
     && docker-php-ext-install -j"$(nproc)" pdo_pgsql mbstring opcache \

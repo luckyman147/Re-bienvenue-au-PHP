@@ -8,6 +8,10 @@ use App\Database;
 use App\Env;
 
 Env::reset();
+foreach (['DATABASE_URL', 'DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASS', 'DB_SSLMODE'] as $key) {
+    putenv($key);
+    unset($_ENV[$key]);
+}
 $tmpEnv = sys_get_temp_dir() . '/schuman_leak_test_' . bin2hex(random_bytes(4)) . '.env';
 $secretPass = 'UltraSecretPass_' . bin2hex(random_bytes(8));
 $secretUser = 'secret_user_probe';

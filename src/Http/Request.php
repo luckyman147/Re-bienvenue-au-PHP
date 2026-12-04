@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http;
 
+use App\Env;
+
 final readonly class Request
 {
     /**
@@ -57,6 +59,13 @@ final readonly class Request
     public function ip(): string
     {
         $ip = $this->server['REMOTE_ADDR'] ?? '127.0.0.1';
+
+        if (Env::get('TRUST_PROXY_HEADERS', '0') === '1') {
+            $ip = $this->server['HTTP_TRUE_CLIENT_IP']
+                ?? $this->server['HTTP_CF_CONNECTING_IP']
+                ?? $ip;
+        }
+
         return filter_var($ip, FILTER_VALIDATE_IP) !== false ? $ip : '127.0.0.1';
     }
 }

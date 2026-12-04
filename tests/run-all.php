@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 $tests = [
     'credentials-not-leaked.php',
+    'env-process-fallback.php',
+    'database-url.php',
+    'request-ip.php',
     'router.php',
     'csrf.php',
     'i18n.php',

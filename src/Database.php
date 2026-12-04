@@ -12,23 +12,18 @@ final class Database
 {
     public static function connect(?string $databaseOverride = null): PDO
     {
-        $host = Env::get('DB_HOST', '127.0.0.1');
-        $port = Env::get('DB_PORT', '5432');
-        $name = $databaseOverride ?? Env::get('DB_NAME', 'schuman');
-        $user = Env::get('DB_USER');
-        $pass = Env::get('DB_PASS');
-        $sslMode = Env::get('DB_SSLMODE', 'disable');
+        $settings = DatabaseSettings::fromEnvironment($databaseOverride);
 
         $dsn = sprintf(
             'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
-            $host,
-            $port,
-            $name,
-            $sslMode
+            $settings->host,
+            $settings->port,
+            $settings->name,
+            $settings->sslMode
         );
 
         try {
-            return new PDO($dsn, $user, $pass, [
+            return new PDO($dsn, $settings->user, $settings->pass, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_EMULATE_PREPARES => false,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
