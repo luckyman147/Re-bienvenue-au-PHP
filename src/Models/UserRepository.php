@@ -82,13 +82,6 @@ final readonly class UserRepository
         return ['id' => (int) $row['id'], 'role' => (string) $row['role']];
     }
 
-    /** @return list<array{full_name: string, email: string}> */
-    public function admins(): array
-    {
-        $rows = $this->pdo->query("SELECT full_name, email FROM users WHERE role = 'admin' ORDER BY id ASC")->fetchAll();
-        return array_map(static fn (array $r): array => ['full_name' => (string) $r['full_name'], 'email' => (string) $r['email']], $rows);
-    }
-
     public function countPending(): int
     {
         return (int) $this->pdo->query("SELECT COUNT(*) FROM users WHERE role = 'pending'")->fetchColumn();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Config;
+use App\Env;
 use App\Http\Request;
 use App\Http\Response;
 use App\Models\CompanyRepository;
@@ -33,7 +34,7 @@ final readonly class TodayController
             return Response::html(View::render('pending', [
                 'title' => t('Compte en attente – Partenaires Schuman', 'Account pending – Partenaires Schuman'),
                 'activeNav' => 'today',
-                'admins' => $this->users->admins(),
+                'contactEmail' => Env::get('ADMIN_CONTACT_EMAIL', ''),
             ]));
         }
 
