@@ -110,6 +110,18 @@ Ouvrir `http://localhost:8081`.
 
 Le fichier `.env` contient des mots de passe : il est ignoré par git, ne le publiez jamais.
 
+## Compte administrateur au déploiement
+
+Au déploiement (`docker compose -f docker-compose.prod.yml up -d`), le service `seed-admin` crée automatiquement un compte `admin` à partir de ces variables du fichier `.env` du serveur :
+
+| Variable | Rôle |
+| --- | --- |
+| `ADMIN_EMAIL` | Identifiant de connexion de l'administrateur |
+| `ADMIN_NAME` | Nom affiché |
+| `ADMIN_PASSWORD` | Mot de passe (8 caractères minimum) |
+
+Le script est idempotent : si l'e-mail existe déjà, rien n'est modifié. Choisissez un mot de passe fort propre à votre serveur (ex. `openssl rand -hex 12`) et ne le publiez jamais dans le dépôt. Les valeurs de `.env.example` ne sont que des exemples.
+
 ## Tests
 
 Créer une base de test isolée `schuman_test` (avec `schema.sql`, `roles.sql`, `migrations/002-core-additions.sql`, `seed.sql`), puis :
