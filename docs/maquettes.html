@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partenaires Schuman – plan et maquettes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0040ff;      /* bleu du logo */
+  --blue-d:#0a2fb8;
+  --wash:#eef1fb;      /* bleu très pâle pour les bandes */
+  --ink:#10193d;
+  --mute:#5b6488;
+  --line:#c9d0e6;
+  --signal:#e4481b;    /* retard / silence */
+  --amber:#c98600;
+  --ok:#17803d;
+  --head:"Barlow Semi Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:auto}
+body{font:17px/1.5 var(--body);color:var(--ink);background:#fff;display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+aside :focus-visible{outline-color:#fff}
+
+/* rail */
+aside{background:var(--blue);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{background:#fff;height:88px;display:flex;align-items:center;padding-left:18px;border-bottom:4px solid var(--blue-d)}
+.logo{width:84px;height:69px;background:url(data:image/png;base64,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) center/contain no-repeat}
+.brand span{font:600 18px/1.1 var(--head);color:var(--blue);margin-left:6px}
+nav{padding:18px 0;flex:1}
+nav a{display:block;padding:9px 22px 9px 22px;color:#dbe3ff;text-decoration:none;font:600 18px var(--head);cursor:pointer;border-left:5px solid transparent}
+nav a:hover{color:#fff;background:#1a54ff}
+nav a.on{color:#fff;border-left-color:#fff;background:var(--blue-d)}
+nav hr{border:0;border-top:1px solid #4a74ff;margin:12px 22px}
+.rail-note{padding:16px 22px;font-size:14px;color:#c4d1ff;border-top:1px solid #4a74ff}
+
+/* contenu */
+main{padding:34px 48px 80px;max-width:1080px;min-width:0}
+.screen{display:none}.screen.on{display:block}
+h1{font:700 40px/1.05 var(--head);letter-spacing:-.005em;margin-bottom:6px}
+h2{font:700 24px/1.15 var(--head);margin:34px 0 10px}
+h3{font:700 19px/1.2 var(--head);margin:22px 0 6px}
+.lede{font-size:19px;color:var(--mute);max-width:60ch;margin-bottom:22px}
+p{max-width:66ch;margin-bottom:10px}
+.cut{height:14px;background:var(--blue);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);margin:16px 0 26px;max-width:260px}
+.mk{display:inline-block;width:10px;height:15px;background:var(--c,var(--blue));clip-path:polygon(28% 0,100% 0,72% 100%,0 100%);margin-right:8px;vertical-align:-2px}
+.mk.s{--c:var(--signal)}.mk.a{--c:var(--amber)}.mk.g{--c:var(--ok)}.mk.m{--c:#9aa3c7}
+
+table{width:100%;border-collapse:collapse}
+th{font:600 15px var(--body);color:var(--mute);text-align:left;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums}
+tr.click:hover td{background:var(--wash)}
+.mute{color:var(--mute)}
+.sig{color:var(--signal);font-weight:700}
+
+button,.btn{font:600 17px var(--body);padding:10px 18px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:2px;cursor:pointer}
+button:hover{background:var(--blue-d);border-color:var(--blue-d)}
+button.q{background:#fff;color:var(--blue)}
+button.q:hover{background:var(--wash)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+input,select,textarea{width:100%;font:17px var(--body);padding:9px 11px;border:1.5px solid #8a95bd;border-radius:2px;background:#fff;color:var(--ink)}
+label{display:block;font:600 16px var(--body);margin:16px 0 5px}
+.hint{font-size:15px;color:var(--mute);margin-top:4px}
+
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:48px}
+.band{background:var(--wash);padding:18px 22px;margin:20px 0}
+
+/* aujourd'hui */
+.todo{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.todo li{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}
+.todo b{display:block;font-size:18px}
+.todo small{font-size:15px;color:var(--mute)}
+.todo .btn,.todo button{padding:7px 14px;font-size:16px}
+.big{font:700 64px/1 var(--head)}
+.deadline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.deadline span{font-size:18px}
+
+/* bande des 12 mois */
+.strip{display:grid;grid-template-columns:repeat(12,9px);gap:3px;align-items:end;height:30px}
+.strip i{display:block;width:9px;height:4px;background:var(--line)}
+.strip i.c{height:14px;background:var(--blue)}
+.strip i.a{height:30px;background:var(--blue)}
+.strip i.t{height:14px;background:var(--ink)}
+.legend{display:flex;gap:26px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-top:14px}
+.legend i{display:inline-block;width:9px;margin-right:7px;vertical-align:bottom}
+
+/* fiche */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:6px 0}
+dt{color:var(--mute)}dd{margin:0}
+.tl{list-style:none;padding:0;margin:8px 0 0;border-left:3px solid var(--blue)}
+.tl li{padding:0 0 16px 18px;position:relative}
+.tl li:before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid var(--blue);border-radius:50%}
+.tl li.now:before{background:var(--signal);border-color:var(--signal)}
+.tl time{display:block;font-weight:700}
+
+/* lettre */
+.letter{border:1px solid var(--line);padding:30px 34px;background:#fff;box-shadow:6px 6px 0 var(--wash)}
+.letter .lh{display:flex;align-items:center;gap:6px;border-bottom:3px solid var(--blue);padding-bottom:12px;margin-bottom:18px}
+.letter p{max-width:none}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0}
+.sum div{padding:12px 14px;border-right:1px solid var(--line)}
+.sum div:last-child{border:0}
+.sum b{display:block;font:700 28px/1.1 var(--head)}
+
+/* page publique */
+.pub{max-width:560px;border:1px solid var(--line)}
+.pub .ph{background:#fff;display:flex;align-items:center;border-bottom:4px solid var(--blue);padding:6px 14px}
+.pub .pb{padding:6px 24px 26px}
+
+
+.idea{grid-template-columns:110px 1fr;font-size:18px;border-top:2px solid var(--ink);padding-top:12px}
+.idea dt{font:700 20px var(--head);color:var(--blue)}
+ul.plain,ol.steps{padding-left:22px;max-width:66ch}
+ul.plain li,ol.steps li{margin-bottom:6px}
+pre{background:var(--wash);border-left:4px solid var(--blue);padding:14px 16px;overflow-x:auto;margin:6px 0 18px;font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;tab-size:4}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em}
+p code,li code,dd code{background:var(--wash);padding:1px 5px}
+pre code{font-size:inherit}
+@media(max-width:860px){
+ body{grid-template-columns:1fr}
+ aside{position:static;height:auto}
+ nav{display:flex;flex-wrap:wrap;padding:6px 8px}
+ nav a{padding:8px 12px;border-left:0;border-bottom:4px solid transparent}
+ nav a.on{border-bottom-color:#fff}
+ nav hr,.rail-note{display:none}
+ main{padding:24px 18px 60px}
+ .two{grid-template-columns:1fr;gap:10px}
+ table{display:block;overflow-x:auto}
+ dl{grid-template-columns:1fr}
+ .sum{grid-template-columns:1fr}.sum div{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo" role="img" aria-label="Lycée UFA Robert Schuman"></div><span>Partenaires</span></div>
+  <nav id="nav">
+    <a data-s="plan" class="on" tabindex="0">Le projet</a>
+    <hr>
+    <a data-s="today" tabindex="0">Aujourd'hui</a>
+    <a data-s="list" tabindex="0">Entreprises</a>
+    <a data-s="card" tabindex="0">Fiche entreprise</a>
+    <a data-s="match" tabindex="0">Élèves et offres</a>
+    <a data-s="tax" tabindex="0">Taxe d'apprentissage</a>
+    <hr>
+    <a data-s="pub" tabindex="0">Page pour l'entreprise</a>
+  </nav>
+  <div class="rail-note">Maquette. Entreprises, noms et montants sont inventés.</div>
+</aside>
+
+<main>
+
+<!-- PLAN -->
+<section class="screen on" id="plan">
+  <h1>Partenaires Schuman</h1>
+  <p class="lede">Le carnet d'adresses vivant du lycée : qui nous aide, depuis quand, et à qui écrire aujourd'hui.</p>
+  <div class="cut"></div>
+
+  <h2 style="margin-top:0">L'idée en trois phrases</h2>
+  <dl class="idea">
+    <dt>Problème</dt><dd>Le lycée vit de ses entreprises (stages, alternance, taxe d'apprentissage), mais leur historique est dispersé dans des mails et des fichiers : une entreprise qui a accueilli deux stagiaires peut rester dix mois sans un appel.</dd>
+    <dt>Solution</dt><dd>Une application web où chaque entreprise a une fiche, et où l'écran « Aujourd'hui » liste chaque matin qui rappeler, quelle offre traiter et quelle relance envoyer.</dd>
+    <dt>Résultat</dt><dd>Moins d'élèves sans entreprise au 31 décembre, plus de taxe d'apprentissage obtenue, et des entreprises qui sentent que le lycée les connaît.</dd>
+  </dl>
+  <p class="mute">C'est une hypothèse tirée du site public du lycée, de la page Cerfal et de Parcoursup. Le lycée ne l'a pas confirmée : les entretiens doivent la vérifier avant d'aller plus loin.</p>
+
+  <h2>Le cœur du produit : l'écran Aujourd'hui</h2>
+  <p>Tout le reste sert cet écran. Il répond à une seule question : <b>qui dois-je contacter aujourd'hui ?</b> Pour commencer, la règle est simple : une entreprise apparaît si elle a accueilli au moins un élève et que le lycée ne lui a pas parlé depuis plus de six mois. Les offres reçues et la taxe viendront ensuite s'y ajouter.</p>
+  <div class="row" style="margin-top:8px"><button type="button" onclick="show('today')">Voir la maquette de l'écran</button></div>
+
+  <h2>Pourquoi le lycée paierait</h2>
+  <p>Chaque élève placé évite une rupture, et chaque euro de taxe demandé au bon moment est un revenu pour l'établissement. L'outil supprime aussi la recherche d'historique dans les mails. Aucun chiffre réel n'est connu : il faut demander au lycée combien de taxe il reçoit et combien il en espère.</p>
+
+  <h2>Ce qui est déjà construit</h2>
+  <p>Une première tranche complète, de la base jusqu'à l'écran : la liste des entreprises silencieuses lue dans PostgreSQL et affichée en PHP.</p>
+  <dl>
+    <dt>Fait et vérifié</dt><dd>Syntaxe PHP contrôlée sur tous les fichiers. Un test montre qu'une connexion qui échoue ne laisse ni le mot de passe ni l'utilisateur dans le message, la trace ou le journal.</dd>
+    <dt>Vérifié sur PostgreSQL</dt><dd>La base tourne dans Docker (PostgreSQL 16). Le schéma, le rôle limité et les données de démonstration se chargent, et la page affiche les bonnes entreprises : Sodimat 93 (310 jours de silence) et Logipack (265 jours). La première version de la requête avait une erreur de type ; elle est corrigée.</dd>
+    <dt>Pas encore là</dt><dd>La connexion des utilisateurs. Sans elle, cette tranche ne doit jamais être mise en ligne : elle montrerait les entreprises à tout le monde.</dd>
+  </dl>
+
+  <h2>Identifiants : où ils vivent, où ils ne vivent jamais</h2>
+  <ul class="plain">
+    <li>Ils sont dans un fichier <code>.env</code> à la racine du projet, <b>hors du dossier public</b>, et ce fichier n'est jamais commité. Le dépôt ne contient que <code>.env.example</code>, avec des valeurs factices.</li>
+    <li>Le code les lit par <code>Env::get()</code>. Ils ne sont copiés ni dans <code>$_ENV</code>, ni dans <code>$_SERVER</code>, ni dans <code>putenv()</code>, donc ni <code>phpinfo()</code> ni un dump d'erreur ne peuvent les montrer.</li>
+    <li>Si la connexion échoue, l'erreur d'origine est jetée : on journalise seulement un code et l'utilisateur voit un message général.</li>
+    <li>L'application se connecte avec un rôle PostgreSQL limité à lire et écrire des lignes. Il ne peut ni créer ni supprimer de tables.</li>
+    <li>Le mot de passe de ce rôle se règle à la main avec <code>\password</code>. Il n'apparaît dans aucun fichier SQL, ni dans ce plan, ni dans l'historique du terminal.</li>
+    <li>Pour une base sur une autre machine : <code>DB_SSLMODE=require</code>. Si un mot de passe est un jour collé dans un fichier ou un message, on le change aussitôt.</li>
+  </ul>
+
+  <h2>Base de données PostgreSQL</h2>
+  <p>Sept tables : entreprises, contacts, échanges, élèves accueillis (initiales seulement), taxe, offres et utilisateurs.</p>
+  <h3>database/schema.sql</h3><pre><code>-- Partenaires Schuman: PostgreSQL schema (idempotent for a fresh database)
+
+CREATE TABLE companies (
+    id          bigserial PRIMARY KEY,
+    name        text NOT NULL,
+    sector      text,
+    city        text,
+    created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE contacts (
+    id          bigserial PRIMARY KEY,
+    company_id  bigint NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    full_name   text NOT NULL,
+    role        text,
+    email       text,
+    phone       text
+);
+
+-- Every call, mail, visit, offer or tax payment with a company.
+CREATE TABLE interactions (
+    id           bigserial PRIMARY KEY,
+    company_id   bigint NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    happened_on  date NOT NULL,
+    kind         text NOT NULL CHECK (kind IN (&#x27;call&#x27;, &#x27;mail&#x27;, &#x27;visit&#x27;, &#x27;offer&#x27;, &#x27;tax&#x27;)),
+    note         text
+);
+CREATE INDEX interactions_company_date_idx ON interactions (company_id, happened_on DESC);
+
+-- Students hosted by a company. Initials only: minimum personal data.
+CREATE TABLE hosted_students (
+    id          bigserial PRIMARY KEY,
+    company_id  bigint NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    initials    text NOT NULL,
+    program     text NOT NULL,
+    kind        text NOT NULL CHECK (kind IN (&#x27;stage&#x27;, &#x27;apprentissage&#x27;)),
+    started_on  date NOT NULL
+);
+
+CREATE TABLE tax_payments (
+    id            bigserial PRIMARY KEY,
+    company_id    bigint NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    year          integer NOT NULL,
+    amount_cents  integer NOT NULL CHECK (amount_cents &gt; 0),
+    UNIQUE (company_id, year)
+);
+
+CREATE TABLE offers (
+    id            bigserial PRIMARY KEY,
+    company_id    bigint NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    program       text NOT NULL,
+    contract_kind text NOT NULL CHECK (contract_kind IN (&#x27;stage&#x27;, &#x27;apprentissage&#x27;, &#x27;professionnalisation&#x27;)),
+    mission       text NOT NULL,
+    starts_on     date,
+    received_on   date NOT NULL DEFAULT CURRENT_DATE,
+    status        text NOT NULL DEFAULT &#x27;open&#x27; CHECK (status IN (&#x27;open&#x27;, &#x27;matched&#x27;, &#x27;closed&#x27;))
+);
+
+CREATE TABLE users (
+    id             bigserial PRIMARY KEY,
+    email          text NOT NULL UNIQUE,
+    password_hash  text NOT NULL,
+    role           text NOT NULL CHECK (role IN (&#x27;direction&#x27;, &#x27;teacher&#x27;, &#x27;relations&#x27;)),
+    created_at     timestamptz NOT NULL DEFAULT now()
+);</code></pre>
+  <h3>database/roles.sql</h3><p class="hint">Le rôle de l'application. Aucun mot de passe dans ce fichier.</p><pre><code>-- Run once as a database administrator, AFTER schema.sql.
+-- The web app connects with a role that can only read and write rows.
+-- It cannot create, alter or drop tables.
+--
+-- No password appears in this file. Create the role without one,
+-- then set it interactively so it never lands in a file or shell history:
+--     \password schuman_app
+
+CREATE ROLE schuman_app LOGIN;
+
+GRANT CONNECT ON DATABASE schuman TO schuman_app;
+GRANT USAGE ON SCHEMA public TO schuman_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO schuman_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO schuman_app;</code></pre>
+
+  <h2>Le code</h2>
+  <p>Trois classes et un point d'entrée, sans framework ni dépendance Composer. Les extraits ci-dessous sont les fichiers réels du projet.</p>
+  <h3>src/Env.php</h3><p class="hint">Lit le fichier .env et garde les valeurs privées.</p><pre><code>&lt;?php
+
+declare(strict_types=1);
+
+namespace App;
+
+use RuntimeException;
+
+/**
+ * Reads KEY=value pairs from a .env file kept outside the web root.
+ * Values stay in this class: they are not copied to $_ENV, $_SERVER or putenv(),
+ * so phpinfo() and error dumps cannot reveal them.
+ */
+final class Env
+{
+    /** @var array&lt;string, string&gt; */
+    private static array $values = [];
+
+    public static function load(string $path): void
+    {
+        if (!is_readable($path)) {
+            throw new RuntimeException(&#x27;Fichier .env introuvable. Copiez .env.example vers .env.&#x27;);
+        }
+
+        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        foreach ($lines === false ? [] : $lines as $line) {
+            $line = trim($line);
+            if ($line === &#x27;&#x27; || $line[0] === &#x27;#&#x27; || !str_contains($line, &#x27;=&#x27;)) {
+                continue;
+            }
+            [$key, $value] = explode(&#x27;=&#x27;, $line, 2);
+            self::$values[trim($key)] = trim($value);
+        }
+    }
+
+    public static function get(string $key, ?string $default = null): string
+    {
+        $value = self::$values[$key] ?? $default;
+        if ($value === null) {
+            // Name the missing key only, never a value.
+            throw new RuntimeException(&quot;Réglage manquant : {$key}&quot;);
+        }
+
+        return $value;
+    }
+}</code></pre>
+  <h3>src/Database.php</h3><p class="hint">Ouvre la connexion PostgreSQL sans jamais exposer les identifiants.</p><pre><code>&lt;?php
+
+declare(strict_types=1);
+
+namespace App;
+
+use PDO;
+use PDOException;
+use RuntimeException;
+
+/** Opens the PostgreSQL connection from settings in .env. */
+final class Database
+{
+    public static function connect(): PDO
+    {
+        $dsn = sprintf(
+            &#x27;pgsql:host=%s;port=%s;dbname=%s;sslmode=%s&#x27;,
+            Env::get(&#x27;DB_HOST&#x27;),
+            Env::get(&#x27;DB_PORT&#x27;, &#x27;5432&#x27;),
+            Env::get(&#x27;DB_NAME&#x27;),
+            Env::get(&#x27;DB_SSLMODE&#x27;, &#x27;prefer&#x27;),
+        );
+
+        try {
+            return new PDO($dsn, Env::get(&#x27;DB_USER&#x27;), Env::get(&#x27;DB_PASSWORD&#x27;), [
+                PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES =&gt; false,
+            ]);
+        } catch (PDOException $e) {
+            // Log the error code only. The original exception is dropped on purpose:
+            // its message and trace can carry the host, user or password.
+            error_log(&#x27;Connexion PostgreSQL impossible (code &#x27; . $e-&gt;getCode() . &#x27;).&#x27;);
+            throw new RuntimeException(&#x27;La base de données est indisponible.&#x27;);
+        }
+    }
+}</code></pre>
+  <h3>src/Models/CompanyRepository.php</h3><p class="hint">La requête qui alimente l'écran Aujourd'hui. Requête préparée, aucun SQL construit avec une saisie.</p><pre><code>&lt;?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use PDO;
+
+/** Reads companies and their history. */
+final class CompanyRepository
+{
+    public function __construct(private readonly PDO $pdo)
+    {
+    }
+
+    /**
+     * Companies that hosted at least one student but have been silent for too long.
+     * This is the heart of the &quot;Aujourd&#x27;hui&quot; screen.
+     *
+     * @return list&lt;array{id: int, name: string, city: ?string, last_contact: ?string, days_silent: ?int, hosted: int}&gt;
+     */
+    public function findSilent(int $minDays): array
+    {
+        $sql = &lt;&lt;&lt;&#x27;SQL&#x27;
+            SELECT c.id,
+                   c.name,
+                   c.city,
+                   l.last_contact,
+                   (CURRENT_DATE - l.last_contact) AS days_silent,
+                   (SELECT COUNT(*) FROM hosted_students h WHERE h.company_id = c.id) AS hosted
+            FROM companies c
+            LEFT JOIN LATERAL (
+                SELECT MAX(happened_on) AS last_contact
+                FROM interactions
+                WHERE company_id = c.id
+            ) l ON true
+            WHERE EXISTS (SELECT 1 FROM hosted_students h WHERE h.company_id = c.id)
+              AND (l.last_contact IS NULL OR l.last_contact &lt; CURRENT_DATE - CAST(:min_days AS integer))
+            ORDER BY l.last_contact NULLS FIRST, c.name
+            SQL;
+
+        $statement = $this-&gt;pdo-&gt;prepare($sql);
+        $statement-&gt;bindValue(&#x27;:min_days&#x27;, $minDays, PDO::PARAM_INT);
+        $statement-&gt;execute();
+
+        return $statement-&gt;fetchAll();
+    }
+}</code></pre>
+  <h3>public/index.php</h3><p class="hint">Le point d'entrée : charge les réglages, lit la base, affiche la page.</p><pre><code>&lt;?php
+
+declare(strict_types=1);
+
+use App\Database;
+use App\Env;
+use App\Models\CompanyRepository;
+
+$root = dirname(__DIR__);
+
+// Errors go to the server log, never to the page. Trace arguments stay out of dumps.
+ini_set(&#x27;display_errors&#x27;, &#x27;0&#x27;);
+ini_set(&#x27;zend.exception_ignore_args&#x27;, &#x27;1&#x27;);
+
+spl_autoload_register(static function (string $class) use ($root): void {
+    $prefix = &#x27;App\\&#x27;;
+    if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
+        return;
+    }
+    $file = $root . &#x27;/src/&#x27; . str_replace(&#x27;\\&#x27;, &#x27;/&#x27;, substr($class, strlen($prefix))) . &#x27;.php&#x27;;
+    if (is_file($file)) {
+        require $file;
+    }
+});
+
+try {
+    Env::load($root . &#x27;/.env&#x27;);
+    $silent = (new CompanyRepository(Database::connect()))-&gt;findSilent(180);
+    require $root . &#x27;/src/Views/today.php&#x27;;
+} catch (PDOException $e) {
+    // A query failed after the connection was made. The message holds SQL details, no credentials.
+    error_log(&#x27;Requête SQL en échec : &#x27; . $e-&gt;getMessage());
+    http_response_code(500);
+    echo &#x27;Le service est momentanément indisponible.&#x27;;
+} catch (RuntimeException $e) {
+    http_response_code(500);
+    echo &#x27;Le service est momentanément indisponible.&#x27;;
+}</code></pre>
+  <h3>.env.example</h3><p class="hint">Modèle à copier en .env. Les valeurs sont des exemples, pas de vrais identifiants.</p><pre><code># Copy to .env (same folder as this file, NOT inside public/). Never commit .env.
+# Values below are placeholders, not real credentials.
+# Generate real ones, for example:  openssl rand -hex 24
+APP_ENV=development
+APP_URL=http://localhost:8081
+
+# Connection used by the PHP app (limited role schuman_app)
+DB_HOST=127.0.0.1
+DB_PORT=5439
+DB_NAME=schuman
+DB_USER=schuman_app
+DB_PASSWORD=replace-with-a-long-random-value
+DB_SSLMODE=prefer
+
+# Docker only: administrator of the local PostgreSQL container
+POSTGRES_ADMIN_USER=schuman_admin
+POSTGRES_ADMIN_PASSWORD=replace-with-another-long-random-value
+
+MAIL_FROM=partenaires@example.org</code></pre>
+
+  <h2>Lancer en local avec Docker</h2>
+  <p>Il faut Docker et PHP 8.4 avec l'extension <code>pdo_pgsql</code>. Les mots de passe sont des valeurs aléatoires que vous générez : ils ne sont écrits que dans <code>.env</code>.</p>
+<pre><code>cp .env.example .env                 # puis remplacer les deux valeurs "replace-with..."
+                                     # par des secrets aléatoires : openssl rand -hex 24
+docker compose up -d                 # PostgreSQL 16, port 5439, visible seulement depuis cette machine
+php -S localhost:8081 -t public      # ouvrir http://localhost:8081</code></pre>
+  <p>Au premier démarrage, Docker charge <code>schema.sql</code>, <code>roles.sql</code>, le mot de passe du rôle de l'application et <code>seed.sql</code>. Pour repartir de zéro : <code>docker compose down -v</code> efface la base.</p>
+  <h3>docker-compose.yml</h3>
+  <pre><code># PostgreSQL for local development only.
+# Passwords come from .env (git-ignored). None is written in this file.
+name: partenaires-schuman
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-schuman}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-schuman_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      APP_DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      # Reachable from this machine only, never from the network.
+      - &quot;127.0.0.1:${DB_PORT:-5439}:5432&quot;
+    volumes:
+      - schuman_pgdata:/var/lib/postgresql/data
+      # Run once, in name order, the first time the volume is created.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/roles.sql:/docker-entrypoint-initdb.d/02-roles.sql:ro
+      - ./docker/initdb/03-app-password.sh:/docker-entrypoint-initdb.d/03-app-password.sh:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/04-seed.sql:ro
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U \&quot;$$POSTGRES_USER\&quot; -d \&quot;$$POSTGRES_DB\&quot;&quot;]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  schuman_pgdata:</code></pre>
+
+  <h2>Étapes suivantes</h2>
+  <ol class="steps">
+    <li>Connexion des utilisateurs avec trois rôles, avant toute mise en ligne.</li>
+    <li>Fiche entreprise : contacts, historique, prochaine action.</li>
+    <li>Offres reçues, avec la page publique pour les déposer.</li>
+    <li>Rapprochement des offres et des élèves sans entreprise.</li>
+    <li>Campagne de taxe d'apprentissage et bilan envoyé à chaque entreprise.</li>
+  </ol>
+
+  <h2>À vérifier auprès du lycée</h2>
+  <ul class="plain">
+    <li>Combien d'élèves cherchent encore une entreprise en octobre et en novembre ?</li>
+    <li>Qui suit cela aujourd'hui, et avec quel outil ?</li>
+    <li>Quelle part de la taxe le lycée peut-il solliciter lui-même, et quelle part passe par Cerfal ?</li>
+    <li>Peut-on afficher des informations sur les élèves ? Les données restent sur le serveur du lycée, mais le RGPD s'applique.</li>
+  </ul>
+</section>
+
+<!-- AUJOURD'HUI -->
+<section class="screen" id="today">
+  <h1>Jeudi 3 décembre</h1>
+  <div class="cut"></div>
+  <div class="deadline">
+    <span class="big sig">28</span>
+    <span>jours avant le 31 décembre, date limite du dispositif d'accès à l'apprentissage.<br><b>7 élèves n'ont toujours pas d'entreprise.</b></span>
+  </div>
+
+  <h2>À faire aujourd'hui</h2>
+  <ul class="todo">
+    <li><span class="mk s"></span>
+      <div><b>Répondre à Duval Mécanique</b><small>Offre d'apprenti pour le BTS CPRP reçue le 24 novembre. Aucune réponse depuis 9 jours. 3 élèves correspondent.</small></div>
+      <button>Voir l'offre</button></li>
+    <li><span class="mk s"></span>
+      <div><b>Appeler Sodimat 93</b><small>Deux stagiaires accueillis au premier semestre. Aucun échange depuis 10 mois.</small></div>
+      <button class="q">Ouvrir la fiche</button></li>
+    <li><span class="mk"></span>
+      <div><b>Traiter la nouvelle offre de Réseaux Aubervilliers</b><small>Reçue ce matin. BTS SIO option SISR. 2 élèves correspondent.</small></div>
+      <button>Voir l'offre</button></li>
+    <li><span class="mk a"></span>
+      <div><b>Relancer 14 entreprises pour la taxe d'apprentissage</b><small>Sollicitées en mars, sans nouvelle depuis.</small></div>
+      <button class="q">Préparer l'envoi</button></li>
+  </ul>
+
+  <h2>Élèves sans entreprise</h2>
+  <table>
+    <tr><th>Formation</th><th>Sans entreprise</th><th>Offres ouvertes</th></tr>
+    <tr><td>BTS CPRP</td><td class="n">3</td><td class="n">1</td></tr>
+    <tr><td>BTS SIO option SISR</td><td class="n">2</td><td class="n">1</td></tr>
+    <tr><td>BTS SIO option SLAM</td><td class="n">1</td><td class="n sig">0</td></tr>
+    <tr><td>BTS Maintenance des systèmes</td><td class="n">1</td><td class="n">1</td></tr>
+  </table>
+</section>
+
+<!-- LISTE -->
+<section class="screen" id="list">
+  <h1>Entreprises</h1>
+  <p class="lede">38 entreprises. Celles qui se sont tues depuis le plus longtemps sont en haut.</p>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;max-width:720px">
+    <div><label style="margin-top:0" for="q">Chercher</label><input id="q" placeholder="Nom, ville, contact"></div>
+    <div><label style="margin-top:0" for="f1">Secteur</label><select id="f1"><option>Tous</option></select></div>
+    <div><label style="margin-top:0" for="f2">Formation</label><select id="f2"><option>Toutes</option></select></div>
+  </div>
+  <table style="margin-top:22px">
+    <thead><tr><th>Entreprise</th><th>Ville</th><th>12 derniers mois</th><th>Dernier échange</th><th>Taxe 2026</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="legend">
+    <span><i style="height:30px;background:var(--blue)"></i>Élève présent</span>
+    <span><i style="height:14px;background:var(--blue)"></i>Échange</span>
+    <span><i style="height:14px;background:var(--ink)"></i>Taxe reçue</span>
+    <span class="mute">De décembre 2025 à novembre 2026</span>
+  </div>
+</section>
+
+<!-- FICHE -->
+<section class="screen" id="card">
+  <div class="head">
+    <div><h1>Sodimat 93</h1><span class="mute">Maintenance industrielle, Bobigny</span></div>
+    <div><span class="mk s"></span><b class="sig">Silence depuis 10 mois</b></div>
+  </div>
+  <div class="two">
+    <div>
+      <h2>Prochaine action</h2>
+      <div class="band">
+        <b>Appeler M. Benhamou avant le 10 décembre.</b>
+        <p style="margin:6px 0 0">Lui proposer un apprenti en BTS Maintenance et lui annoncer le bilan de son aide. Il avait accueilli deux stagiaires en janvier.</p>
+        <div class="row"><button>Noter l'appel</button><button class="q">Reporter</button></div>
+      </div>
+      <h2>Historique</h2>
+      <ul class="tl">
+        <li class="now"><time>Aujourd'hui</time>Relance suggérée : plus d'échange depuis janvier.</li>
+        <li><time>24 janvier</time>Fin du stage de deux élèves de bac pro. Évaluation reçue, très bonne.</li>
+        <li><time>6 janvier</time>Appel de M. Benhamou : il accueille deux stagiaires de 3 semaines.</li>
+        <li><time>12 novembre 2025</time>Visite de l'atelier par un enseignant référent.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contacts</h2>
+      <dl>
+        <dt>Dirigeant</dt><dd>M. Karim Benhamou<br><span class="mute">k.benhamou@exemple.fr</span></dd>
+        <dt>Tuteur</dt><dd>Mme Inès Roux<br><span class="mute">01 00 00 00 00</span></dd>
+      </dl>
+      <h2>Ce que l'entreprise a fait</h2>
+      <dl>
+        <dt>Élèves accueillis</dt><dd>2 en 2026, 1 en 2025</dd>
+        <dt>Apprentis</dt><dd>aucun</dd>
+        <dt>Taxe d'apprentissage</dt><dd>1 200 € en 2025<br><span class="sig">Rien reçu en 2026</span></dd>
+      </dl>
+      <h2>Formations qui l'intéressent</h2>
+      <p>BTS Maintenance des systèmes, bac pro MSPC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ELEVES ET OFFRES -->
+<section class="screen" id="match">
+  <h1>Élèves et offres</h1>
+  <p class="lede">Une offre reçue, face aux élèves qui n'ont pas encore d'entreprise.</p>
+  <div class="two">
+    <div>
+      <h2 style="margin-top:6px">Offre reçue le 24 novembre</h2>
+      <dl>
+        <dt>Entreprise</dt><dd>Duval Mécanique, Saint-Denis</dd>
+        <dt>Contrat</dt><dd>Apprentissage, 2 ans</dd>
+        <dt>Formation</dt><dd>BTS CPRP</dd>
+        <dt>Début</dt><dd>5 janvier 2027</dd>
+        <dt>Mission</dt><dd>Programmer et régler un tour à commande numérique, suivre la qualité des pièces.</dd>
+        <dt>Contact</dt><dd>Mme Colette Duval</dd>
+      </dl>
+      <p class="sig">Sans réponse du lycée depuis 9 jours.</p>
+    </div>
+    <div>
+      <h2 style="margin-top:6px">Élèves à proposer</h2>
+      <table>
+        <tr><th>Élève</th><th>Situation</th><th></th></tr>
+        <tr><td><b>A. K.</b><br><span class="mute">Lignes RER B, 25 min</span></td><td>3 candidatures, aucune réponse</td><td><button>Proposer</button></td></tr>
+        <tr><td><b>M. D.</b><br><span class="mute">Vélo, 15 min</span></td><td>Aucune candidature</td><td><button>Proposer</button></td></tr>
+        <tr><td><b>S. T.</b><br><span class="mute">Métro 13, 40 min</span></td><td>1 entretien, refusé</td><td><button class="q">Proposer</button></td></tr>
+      </table>
+      <p class="hint">Les élèves sont classés par formation et temps de trajet. Le lycée choisit qui présenter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAXE -->
+<section class="screen" id="tax">
+  <h1>Taxe d'apprentissage</h1>
+  <p class="lede">La campagne de relance et le bilan que reçoit chaque entreprise.</p>
+  <div class="two">
+    <div>
+      <h2 style="margin-top:6px">Campagne de décembre</h2>
+      <dl>
+        <dt>Destinataires</dt><dd>31 entreprises qui ont accueilli un élève depuis 2024</dd>
+        <dt>Dernier envoi</dt><dd>18 mars</dd>
+        <dt>Prochain envoi</dt><dd><input value="8 décembre 2026" aria-label="Date d'envoi" style="max-width:220px"></dd>
+      </dl>
+      <table style="margin-top:14px">
+        <tr><th>Suivi de la campagne de mars</th><th></th></tr>
+        <tr><td>Sollicitées</td><td class="n">31</td></tr>
+        <tr><td>Message ouvert</td><td class="n">19</td></tr>
+        <tr><td>Ont versé</td><td class="n">11</td></tr>
+        <tr><td>Sans nouvelle</td><td class="n sig">14</td></tr>
+      </table>
+      <div class="row"><button>Envoyer aux 14 sans nouvelle</button><button class="q">Voir l'aperçu</button></div>
+    </div>
+    <div>
+      <h2 style="margin-top:6px">Bilan reçu par l'entreprise</h2>
+      <div class="letter">
+        <div class="lh"><div class="logo"></div></div>
+        <p>Madame, Monsieur,</p>
+        <p>L'an dernier, vous avez soutenu le lycée à hauteur de <b>1 200 €</b>. Voici ce que cela a permis.</p>
+        <div class="sum">
+          <div><b>2</b>postes remplacés en salle B12</div>
+          <div><b>14</b>élèves formés dessus</div>
+          <div><b>2</b>stagiaires accueillis chez vous</div>
+        </div>
+        <p>Pour la nouvelle année, nous aimerions renouveler le parc de la salle B14. Vous pouvez nous confier une partie de votre taxe sur la plateforme nationale.</p>
+        <p>Cordialement,<br>La direction</p>
+      </div>
+      <p class="hint">Texte et chiffres d'exemple. Les vrais montants viendraient de la comptabilité du lycée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE PUBLIQUE -->
+<section class="screen" id="pub">
+  <h1>Page pour l'entreprise</h1>
+  <p class="lede">Ce que voit l'entreprise sur le site du lycée. Pas de compte à créer.</p>
+  <div class="pub">
+    <div class="ph"><div class="logo"></div></div>
+    <div class="pb">
+      <h2 style="margin-top:18px">Proposer un stage ou un contrat</h2>
+      <p>Dites-nous ce que vous cherchez. Nous répondons sous deux jours ouvrés.</p>
+      <label for="p1">Nom de l'entreprise</label><input id="p1">
+      <label for="p2">Votre adresse mail</label><input id="p2" type="email">
+      <label for="p3">Formation concernée</label>
+      <select id="p3"><option>BTS Conception des processus de réalisation de produits</option><option>BTS SIO option SISR</option><option>BTS SIO option SLAM</option><option>BTS Maintenance des systèmes</option><option>Bac pro</option></select>
+      <label for="p4">Type de contrat</label>
+      <select id="p4"><option>Apprentissage</option><option>Professionnalisation</option><option>Stage</option></select>
+      <label for="p5">Mission proposée</label><textarea id="p5" rows="3"></textarea>
+      <div class="row"><button>Envoyer l'offre</button></div>
+      <p class="hint" style="margin-top:14px">Vous pouvez aussi nous aider par la taxe d'apprentissage : voir la page dédiée.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* navigation */
+const links=document.querySelectorAll('#nav a');
+function show(id){
+  links.forEach(x=>x.classList.toggle('on',x.dataset.s===id));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  scrollTo(0,0);
+}
+links.forEach(a=>{
+  a.onclick=()=>show(a.dataset.s);
+  a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(a.dataset.s)}};
+});
+
+/* liste des entreprises : bande de 12 mois */
+const data=[
+ ['Sodimat 93','Bobigny','c.a.........','janvier',"1 200 € en 2025",1],
+ ['Logipack','Gonesse','..c.........','mars','Rien',1],
+ ['Aéro Services Le Bourget','Le Bourget','aaaa.t.c.a.c','novembre','900 €',0],
+ ['Réseaux Aubervilliers','Aubervilliers','...c..ca.acc','novembre','Rien',0],
+ ['Duval Mécanique','Saint-Denis','c..aaaa..ac.','24 novembre','600 €',0],
+ ['Studio Nova Web','Paris 18e','.......c..cc','novembre','Rien',0]
+];
+const rows=document.getElementById('rows');
+rows.innerHTML=data.map(r=>{
+  const strip=[...r[2]].map(ch=>'<i class="'+(ch==='.'?'':ch)+'"></i>').join('');
+  const late=r[5]?'sig':'';
+  return '<tr class="click"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><div class="strip" role="img" aria-label="Activité sur 12 mois">'+strip+'</div></td><td class="'+late+'">'+r[3]+'</td><td class="mute">'+r[4]+'</td></tr>';
+}).join('');
+</script>
+</body>
+</html>

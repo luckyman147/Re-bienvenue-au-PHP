@@ -1,0 +1,9 @@
+.env
+.DS_Store
+Thumbs.db
+*.zip
+
+# Not deployed
+video/
+.playwright-mcp/
+node_modules/
