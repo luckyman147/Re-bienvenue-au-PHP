@@ -65,23 +65,6 @@ final readonly class UserRepository
         ], $rows);
     }
 
-    /**
-     * Creates the user as admin only if the table is empty (decided atomically in SQL), else pending.
-     *
-     * @return array{id: int, role: string}
-     */
-    public function createFirstAdminOrPending(string $email, string $fullName, string $passwordHash): array
-    {
-        $stmt = $this->pdo->prepare(
-            "INSERT INTO users (email, full_name, role, password_hash)
-             SELECT :email, :full_name, CASE WHEN EXISTS (SELECT 1 FROM users) THEN 'pending' ELSE 'admin' END, :hash
-             RETURNING id, role"
-        );
-        $stmt->execute([':email' => $email, ':full_name' => $fullName, ':hash' => $passwordHash]);
-        $row = $stmt->fetch();
-        return ['id' => (int) $row['id'], 'role' => (string) $row['role']];
-    }
-
     public function countPending(): int
     {
         return (int) $this->pdo->query("SELECT COUNT(*) FROM users WHERE role = 'pending'")->fetchColumn();

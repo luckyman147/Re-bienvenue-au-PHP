@@ -13,6 +13,7 @@ use App\Security\Auth;
 use App\Security\Csrf;
 use App\Security\RateLimiter;
 
+putenv('SIGNUP_ROLE=pending');
 $pdo = test_pdo();
 reset_test_db();
 
